@@ -1,0 +1,16 @@
+
+# Dependencias
+node_modules/
+
+# Archivos con secretos: no se publican en GitHub
+.env
+.env.sonar
+**/.env
+
+# Archivos generados por las herramientas
+coverage/
+dist/
+playwright-report/
+test-results/
+zap/
+.scannerwork/
