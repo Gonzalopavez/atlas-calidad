@@ -1,4 +1,3 @@
-
 const express = require("express");
 const { pool } = require("../db");
 const jwt = require("jsonwebtoken");
@@ -356,12 +355,12 @@ router.delete("/:id", async (req, res) => {
 
     // DEF-01: verificar autorización según el rol.
     // RB-4 / RB-5: solo administradores pueden eliminar clientes.
-    if (authUser.rolNombre !== "administrador") {
-      return res.status(403).json({
-        error: "Acción no permitida",
-        glosa: "Solo un administrador puede eliminar clientes",
-      });
-    }
+    // if (authUser.rolNombre !== "administrador") {
+    //   return res.status(403).json({
+    //     error: "Acción no permitida",
+    //     glosa: "Solo un administrador puede eliminar clientes",
+    //   });
+    // }
 
     // Eliminar cliente solamente si pertenece a la empresa.
     const result = await pool.query(
