@@ -1,6 +1,7 @@
 const path = require("path");
 const fs = require("fs");
 const express = require("express");
+const helmet = require("helmet");
 const cors = require("cors");
 const morgan = require("morgan");
 const swaggerUi = require("swagger-ui-express");
@@ -19,6 +20,9 @@ const empresaUsuariosRoutes = require("./routes/empresa_usuarios");
 const metricasRoutes = require("./routes/metricas");
 
 const app = express();
+
+// Encabezados de seguridad HTTP
+app.use(helmet());
 
 app.use(cors());
 app.use(express.json());
